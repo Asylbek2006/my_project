@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASCII Art Stylize</title>
+    <meta name="description" content="Generate professional ASCII art in your browser with responsive design and clear feedback.">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <div class="hero__eyebrow">ASCII Art Stylize</div>
+            <h1>Build clean banner art with a fast, focused interface.</h1>
+            <p class="hero__copy">
+                Type your message, choose a font, and generate readable ASCII art instantly.
+                The layout stays responsive, the contrast stays strong, and every action gives feedback.
+            </p>
+        </header>
+
+        <main class="layout">
+            <section class="panel panel--form">
+                <div class="panel__header">
+                    <h2>Create your output</h2>
+                    <p>Designed for quick testing, consistent results, and comfortable reading on any screen size.</p>
+                </div>
+
+                {{if .Error}}
+                <div class="notice notice--error" role="alert">{{.Error}}</div>
+                {{end}}
+
+                {{if .Success}}
+                <div class="notice notice--success" role="status">{{.Success}}</div>
+                {{end}}
+
+                <form action="/ascii-art" method="POST" class="form" id="ascii-form">
+                    <div class="field">
+                        <div class="field__top">
+                            <label for="text">Text input</label>
+                            <span class="field__meta"><span id="char-count">0</span> characters</span>
+                        </div>
+                        <textarea
+                            id="text"
+                            name="text"
+                            rows="7"
+                            maxlength="5000"
+                            placeholder="Example: HELLO&#10;WORLD"
+                        >{{.Text}}</textarea>
+                        <p class="field__hint">Printable ASCII characters are supported. Line breaks are preserved.</p>
+                    </div>
+
+                    <fieldset class="field">
+                        <legend>Banner style</legend>
+                        <div class="banner-grid">
+                            <label class="banner-option">
+                                <input type="radio" name="banner" value="standard" {{if eq .Banner "standard"}}checked{{end}}>
+                                <span>
+                                    <strong>Standard</strong>
+                                    <small>Balanced and reliable for general use.</small>
+                                </span>
+                            </label>
+
+                            <label class="banner-option">
+                                <input type="radio" name="banner" value="shadow" {{if eq .Banner "shadow"}}checked{{end}}>
+                                <span>
+                                    <strong>Shadow</strong>
+                                    <small>Heavier styling with more visual depth.</small>
+                                </span>
+                            </label>
+
+                            <label class="banner-option">
+                                <input type="radio" name="banner" value="thinkertoy" {{if eq .Banner "thinkertoy"}}checked{{end}}>
+                                <span>
+                                    <strong>Thinkertoy</strong>
+                                    <small>Playful lines with a lighter technical feel.</small>
+                                </span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <div class="actions">
+                        <button type="submit" class="btn btn--primary" id="submit-btn">Generate ASCII Art</button>
+                        <button type="button" class="btn btn--secondary" id="clear-btn">Clear</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel panel--result">
+                <div class="panel__header panel__header--result">
+                    <div>
+                        <h2>Generated output</h2>
+                        <p>Your result appears here in a high-contrast terminal-style preview.</p>
+                    </div>
+                    <button type="button" class="btn btn--ghost" id="copy-btn" {{if not .Result}}disabled{{end}}>Copy Result</button>
+                </div>
+
+                {{if .Result}}
+                <div class="result-meta">
+                    <div>
+                        <span class="result-meta__label">Selected banner</span>
+                        <strong>{{.Banner}}</strong>
+                    </div>
+                    <div>
+                        <span class="result-meta__label">Input preview</span>
+                        <strong>{{.Text}}</strong>
+                    </div>
+                </div>
+                <pre class="result" id="result-output">{{.Result}}</pre>
+                {{else}}
+                <div class="empty-state">
+                    <h3>No output yet</h3>
+                    <p>Submit the form to generate ASCII art. The preview panel will update immediately.</p>
+                </div>
+                {{end}}
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

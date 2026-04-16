@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error {{.Status}}</title>
+    <link rel="stylesheet" href="/static/error.css">
+</head>
+<body>
+    <main class="error-shell">
+        <section class="error-card">
+            <p class="error-card__eyebrow">ASCII Art Stylize</p>
+            <h1>Error {{.Status}}</h1>
+            <p class="error-card__message">{{.Message}}</p>
+            <a href="/" class="error-card__link">Return to home</a>
+        </section>
+    </main>
+</body>
+</html>
